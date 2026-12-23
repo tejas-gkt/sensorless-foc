@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-arm gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Unit tests and simulated motors
+        run: make -j4 test
+      - name: STM32F411 build
+        run: make stm32
+      - name: The controller on emulated Cortex-M4F processors
+        run: make -j4 qemu
